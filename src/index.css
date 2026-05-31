@@ -1,0 +1,29 @@
+:root {
+  font-family:
+    'Trebuchet MS',
+    'Segoe UI',
+    system-ui,
+    sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: #f7edd5;
+  background:
+    radial-gradient(circle at 20% 10%, #4f3a73 0%, rgba(79, 58, 115, 0) 45%),
+    radial-gradient(circle at 80% 10%, #2d5d6f 0%, rgba(45, 93, 111, 0) 42%),
+    linear-gradient(180deg, #0c1026 0%, #10162e 52%, #131f2c 100%);
+}
+
+#root {
+  min-height: 100vh;
+}
