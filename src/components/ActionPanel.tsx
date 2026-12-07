@@ -12,7 +12,7 @@ interface ActionPanelProps {
 const ActionPanel = (props: ActionPanelProps) => {
   return (
     <section class="inset-panel action-panel">
-      <h2>🗺️ Royal Command</h2>
+      <h2>Command Actions</h2>
       <div class="action-buttons">
         <button type="button" onClick={props.onCollectTaxes}>
           🏛️ Collect Taxes

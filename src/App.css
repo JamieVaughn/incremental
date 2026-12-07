@@ -8,7 +8,7 @@
 
 .title-banner {
   margin: 0 auto;
-  max-width: 70rem;
+  max-width: 92rem;
   width: 100%;
   text-align: center;
 }
@@ -24,7 +24,7 @@
 }
 
 .capital-scene {
-  max-width: 70rem;
+  max-width: 92rem;
   margin: 0 auto;
   width: 100%;
   position: relative;
@@ -37,11 +37,12 @@
 }
 
 .landscape-layer {
-  height: 83svh;
-  min-height: 42rem;
+  min-height: 86rem;
   background:
-    linear-gradient(to bottom, rgba(40, 16, 60, 0.95), rgba(12, 8, 30, 0.86)),
-    radial-gradient(circle at 50% 95%, #334d2f 0%, #253f2a 35%, #1b3125 80%);
+    radial-gradient(circle at 20% 20%, rgba(86, 167, 255, 0.18), rgba(86, 167, 255, 0) 28%),
+    radial-gradient(circle at 78% 12%, rgba(179, 87, 255, 0.2), rgba(179, 87, 255, 0) 25%),
+    linear-gradient(to bottom, rgba(6, 12, 31, 0.98), rgba(10, 15, 32, 0.9)),
+    radial-gradient(circle at 50% 95%, #152b36 0%, #152233 45%, #0c1428 80%);
   position: relative;
 }
 
@@ -52,8 +53,8 @@
   border-radius: 40% 40% 46% 46%;
   transform: perspective(760px) rotateX(38deg);
   background:
-    radial-gradient(circle at 50% 15%, rgba(242, 228, 176, 0.2), rgba(241, 221, 149, 0)),
-    linear-gradient(to bottom, rgba(139, 201, 115, 0.2), rgba(67, 109, 58, 0.35));
+    radial-gradient(circle at 50% 15%, rgba(121, 218, 255, 0.16), rgba(121, 218, 255, 0)),
+    linear-gradient(to bottom, rgba(47, 105, 139, 0.18), rgba(38, 42, 84, 0.32));
   box-shadow:
     0 0 90px rgba(255, 214, 130, 0.15),
     inset 0 0 25px rgba(26, 57, 35, 0.6);
@@ -120,24 +121,25 @@
 }
 
 .inset-panel {
-  border: 1px solid rgba(247, 214, 130, 0.45);
+  border: 1px solid rgba(130, 199, 247, 0.38);
   border-radius: 0.8rem;
-  background: rgba(24, 19, 31, 0.86);
-  color: #f8ebcf;
+  background: rgba(9, 15, 31, 0.88);
+  color: #e8f4ff;
   box-shadow:
-    inset 0 2px 0 rgba(255, 244, 205, 0.14),
+    inset 0 2px 0 rgba(210, 235, 255, 0.12),
     inset 0 -5px 10px rgba(0, 0, 0, 0.3),
     0 8px 20px rgba(0, 0, 0, 0.32);
   backdrop-filter: blur(2px);
 }
 
 .resource-bar {
-  padding: 0.75rem;
+  padding: 0.55rem;
+  background: rgba(255, 255, 255, 0.04);
 }
 
 .resource-bar h2 {
   margin: 0 0 0.5rem;
-  font-size: 1rem;
+  font-size: 0.82rem;
 }
 
 .resource-grid {
@@ -151,8 +153,8 @@
   gap: 0.5rem;
   align-items: center;
   padding: 0.35rem 0.5rem;
-  background: rgba(255, 240, 205, 0.07);
-  border: 1px solid rgba(255, 239, 196, 0.2);
+  background: rgba(180, 218, 255, 0.07);
+  border: 1px solid rgba(180, 218, 255, 0.18);
   border-radius: 0.6rem;
 }
 
@@ -173,85 +175,184 @@
   font-size: 0.95rem;
 }
 
-.city-grid {
+.game-shell {
   margin-top: 0.8rem;
   display: grid;
-  grid-template-columns: repeat(12, 1fr);
   gap: 0.65rem;
   overflow: auto;
   padding-bottom: 0.2rem;
 }
 
-.action-panel {
-  grid-column: span 6;
+.setup-panel,
+.privacy-panel,
+.results-panel {
+  max-width: 46rem;
+  margin: 1rem auto 0;
   padding: 0.65rem;
 }
 
-.action-panel h2 {
-  margin: 0 0 0.5rem;
+.setup-grid,
+.status-grid,
+.board-grid,
+.play-grid,
+.combat-columns {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.setup-grid,
+.status-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.board-grid,
+.play-grid,
+.combat-columns {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.phase-panel,
+.commander,
+.hand-panel,
+.market-panel,
+.worker-panel,
+.combat-panel,
+.board-panel,
+.chronicle {
+  padding: 0.65rem;
+}
+
+.combat-panel {
+  grid-column: 1 / -1;
+}
+
+.faction-picker,
+.worker-actions {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.faction-picker h3,
+.commander h2,
+.phase-panel h2,
+.hand-panel h2,
+.market-panel h2,
+.worker-panel h2,
+.combat-panel h2,
+.board-panel h2,
+.chronicle h2 {
+  margin: 0;
   font-size: 1rem;
 }
 
-.action-buttons {
+.faction-picker small,
+.mini-card small {
+  display: block;
+  opacity: 0.78;
+  margin-top: 0.2rem;
+}
+
+.commander.active {
+  border-color: rgba(109, 232, 255, 0.85);
+  box-shadow: 0 0 28px rgba(109, 232, 255, 0.18);
+}
+
+.commander-stats {
   display: flex;
   flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.45rem;
+}
+
+.commander-stats span,
+.gate,
+.board-state,
+.cost {
+  border-radius: 999px;
+  border: 1px solid rgba(180, 218, 255, 0.18);
+  background: rgba(180, 218, 255, 0.07);
+  padding: 0.12rem 0.42rem;
+  font-size: 0.74rem;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 0.55rem;
+}
+
+.mini-card,
+.card-summary {
+  border-radius: 0.65rem;
+  border: 1px solid rgba(184, 218, 255, 0.18);
+  background: rgba(255, 255, 255, 0.055);
+  padding: 0.55rem;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.mini-card {
+  align-content: start;
+}
+
+.private-card {
+  border-color: rgba(244, 197, 92, 0.36);
+}
+
+.card-summary header {
+  display: flex;
+  justify-content: space-between;
   gap: 0.5rem;
 }
 
-.passive-block h3 {
-  margin: 0.6rem 0 0.35rem;
-  font-size: 0.92rem;
+.card-summary header span {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.68rem;
+  opacity: 0.75;
 }
 
-.passive-block ul {
-  margin: 0;
-  padding-left: 1.1rem;
-  font-size: 0.82rem;
-}
-
-.unit-card {
-  grid-column: span 4;
-  padding: 0.65rem;
-}
-
-.unit-card h3 {
-  margin: 0;
-  font-size: 0.98rem;
-}
-
-.unit-card header p {
-  margin: 0.2rem 0 0.55rem;
-  font-size: 0.78rem;
-  opacity: 0.85;
-}
-
-.unit-stats {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.2rem 0.45rem;
-  margin-bottom: 0.45rem;
-}
-
-.unit-stats p {
+.card-summary p {
   margin: 0;
   font-size: 0.78rem;
 }
 
-.card-actions {
-  display: grid;
-  gap: 0.25rem;
+.unit {
+  border-color: rgba(255, 126, 126, 0.28);
+}
+
+.worker {
+  border-color: rgba(127, 255, 176, 0.28);
+}
+
+.building {
+  border-color: rgba(255, 215, 112, 0.28);
+}
+
+.research {
+  border-color: rgba(180, 132, 255, 0.28);
+}
+
+.site {
+  border-color: rgba(112, 219, 255, 0.28);
 }
 
 button {
-  border: 1px solid rgba(255, 229, 171, 0.42);
+  border: 1px solid rgba(171, 222, 255, 0.36);
   border-radius: 0.56rem;
   padding: 0.4rem 0.56rem;
   font-weight: 650;
-  color: #fff4d4;
-  background: linear-gradient(to bottom, rgba(145, 78, 43, 0.75), rgba(92, 52, 31, 0.82));
+  color: #f0f8ff;
+  background: linear-gradient(to bottom, rgba(38, 92, 139, 0.78), rgba(24, 48, 86, 0.86));
   cursor: pointer;
   transition: transform 0.12s ease, filter 0.12s ease;
   text-align: left;
+}
+
+button.selected,
+.end-turn {
+  border-color: rgba(255, 215, 112, 0.58);
+  background: linear-gradient(to bottom, rgba(159, 105, 38, 0.84), rgba(95, 61, 25, 0.9));
 }
 
 button:hover:enabled {
@@ -285,45 +386,8 @@ button:disabled {
   font-size: 0.72rem;
 }
 
-.bonus-note {
-  color: #ffdf90;
-  font-size: 0.75rem;
-}
-
-.veteran-hall {
-  grid-column: span 7;
-  padding: 0.65rem;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(8.8rem, 1fr));
-  gap: 0.5rem;
-}
-
-.veteran-hall h2 {
-  grid-column: 1 / -1;
-  margin: 0;
-  font-size: 1rem;
-}
-
-.hall-column h3 {
-  margin: 0;
-  font-size: 0.85rem;
-}
-
-.hall-column ul {
-  margin: 0.3rem 0 0;
-  padding-left: 1rem;
-  font-size: 0.75rem;
-  min-height: 4.5rem;
-}
-
 .chronicle {
-  grid-column: span 5;
-  padding: 0.65rem;
-}
-
-.chronicle h2 {
-  margin: 0 0 0.4rem;
-  font-size: 1rem;
+  max-height: 14rem;
 }
 
 .chronicle ul {
@@ -332,19 +396,20 @@ button:disabled {
   display: grid;
   gap: 0.3rem;
   font-size: 0.78rem;
-  max-height: 8.8rem;
+  max-height: 10.8rem;
   overflow: auto;
 }
 
 @media (max-width: 880px) {
   .landscape-layer {
-    min-height: 52rem;
+    min-height: 130rem;
   }
 
-  .action-panel,
-  .unit-card,
-  .veteran-hall,
-  .chronicle {
-    grid-column: 1 / -1;
+  .setup-grid,
+  .status-grid,
+  .board-grid,
+  .play-grid,
+  .combat-columns {
+    grid-template-columns: 1fr;
   }
 }

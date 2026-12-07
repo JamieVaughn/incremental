@@ -8,7 +8,7 @@ interface ResourceBarProps {
 const ResourceBar = (props: ResourceBarProps) => {
   return (
     <section class="inset-panel resource-bar">
-      <h2>👑 Imperial Treasury</h2>
+      <h2>Resources</h2>
       <div class="resource-grid">
         <For each={RESOURCE_ORDER}>
           {(resourceKey) => (
